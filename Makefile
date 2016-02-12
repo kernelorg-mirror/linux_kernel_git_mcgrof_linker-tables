@@ -40,6 +40,7 @@ OBJS =  arch/x86/kernel/sort-init.o \
 	kasan.o\
 	arch/x86/kernel/init.o \
 	pci.o \
+	pci-quirks.o \
 	beta.o \
 	alpha.o \
 	driver.o \

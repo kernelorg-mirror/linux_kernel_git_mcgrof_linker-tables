@@ -6,6 +6,8 @@
 #include <asm/boot.h>
 #include <asm/setup.h>
 
+DEFINE_LINKTABLE_INIT_DATA(struct x86_init_fn, x86_init_fns);
+
 static bool x86_init_fn_supports_subarch(struct x86_init_fn *fn)
 {
 	if (!fn->supp_hardware_subarch) {
@@ -22,11 +24,11 @@ void x86_init_fn_early_init(void)
 	int ret;
 	struct x86_init_fn *init_fn;
 
-	unsigned int num_inits = table_num_entries(X86_INIT_FNS);
+	unsigned int num_inits = LINKTABLE_SIZE(x86_init_fns);
 
 	pr_info("Number of init entries: %d\n", num_inits);
 
-	for_each_table_entry(init_fn, X86_INIT_FNS) {
+	LINKTABLE_FOR_EACH(init_fn, x86_init_fns) {
 		if (!x86_init_fn_supports_subarch(init_fn))
 			continue;
 		if (!init_fn->detect)
@@ -52,7 +54,7 @@ void x86_init_fn_late_init(void)
 {
 	struct x86_init_fn *init_fn;
 
-	for_each_table_entry(init_fn, X86_INIT_FNS) {
+	LINKTABLE_FOR_EACH(init_fn, x86_init_fns) {
 		if ((init_fn->flags & INIT_DETECTED) && init_fn->late_init) {
 			pr_info("Running late init for %s ...\n", init_fn->name);
 			init_fn->late_init();
@@ -65,7 +67,7 @@ void x86_init_fn_setup_arch(void)
 {
 	struct x86_init_fn *init_fn;
 
-	for_each_table_entry(init_fn, X86_INIT_FNS) {
+	LINKTABLE_FOR_EACH(init_fn, x86_init_fns) {
 		if ((init_fn->flags & INIT_DETECTED) && init_fn->setup_arch) {
 			pr_info("Running setup_arch for %s ...\n", init_fn->name);
 			init_fn->setup_arch();

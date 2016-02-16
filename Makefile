@@ -31,12 +31,9 @@ parse-bzimage: parse-bzimage.c
 # Simply placing alpha before beta will ensure
 # alpha runs prior to beta. This is expected given
 # SORT() for the init tables work on the order level
-# defined only, ie:
+# defined only:
 #
-#                 order level
-#                      |
-#                      V
-# *(SORT(.tbl.init_fns.*))
+# *(SORT(SECTION_TBL_ALL(SECTION_INIT_DATA)))
 #
 # The name of the struct places no effect to the actual linker order.
 OBJS =  arch/x86/kernel/sort-init.o \

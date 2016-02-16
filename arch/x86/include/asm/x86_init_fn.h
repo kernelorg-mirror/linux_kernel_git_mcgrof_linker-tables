@@ -128,11 +128,7 @@ enum x86_init_fn_flags {
 	INIT_DETECTED = BIT(1),
 };
 
-/* The x86 initialisation function table */
-#define X86_INIT_FNS __table(struct x86_init_fn, "x86_init_fns")
-
-/* Used to declares an x86 initialization table */
-#define __x86_init_fn(order_level) __table_entry(X86_INIT_FNS, order_level)
+DECLARE_LINKTABLE_INIT_DATA(struct x86_init_fn, x86_init_fns);
 
 /* Init order levels, we can start at 01 but reserve 01-09 for now */
 #define X86_INIT_ORDER_EARLY	10
@@ -147,7 +143,8 @@ enum x86_init_fn_flags {
 		 __early_init,						\
 		 __setup_arch,						\
 		 __late_init)						\
-	struct x86_init_fn __x86_init_fn_##__name __x86_init_fn(__level) = { \
+	static LINKTABLE_INIT_DATA(x86_init_fns, __level)		\
+	__x86_init_fn_##__early_init = {				\
 		.order_level = __level,					\
 		.supp_hardware_subarch = __supp_hardware_subarch,	\
 		.detect = __detect,					\
@@ -235,7 +232,6 @@ void x86_init_fn_early_init(void);
 void x86_init_fn_setup_arch(void);
 void x86_init_fn_late_init(void);
 
-void x86_init_fn_sort(struct x86_init_fn *start, struct x86_init_fn *finish);
-void x86_init_fn_check(struct x86_init_fn *start, struct x86_init_fn *finish);
+void x86_init_fn_init_tables(void);
 
 #endif /* __X86_INIT_TABLES_H */

@@ -1,6 +1,15 @@
 #include <stdio.h>
 #include <unistd.h>
 
+/* Not everyone customizes this so leave it as-is for userspace */
+#define VMLINUX_SYMBOL(x) x
+
+/* This is for ancient compilers */
+#define LTO_REFERENCE_INITCALL(x)
+
+/* no equivalent on userspace yet */
+#define __ref
+
 #define BIT(nr)		(1UL << (nr))
 
 #define pr_info(fmt, ...) printf(fmt, ##__VA_ARGS__)

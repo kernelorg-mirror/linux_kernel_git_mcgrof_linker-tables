@@ -7,8 +7,6 @@
 #include <linux/start_kernel.h>
 #include <linux/kasan.h>
 
-extern struct x86_init_fn __tbl_x86_start_init_fns[], __tbl_x86_end_init_fns[];
-
 void x86_64_start_reservations(void)
 {
 	switch (boot_params.hdr.hardware_subarch) {
@@ -37,9 +35,7 @@ void x86_64_start_reservations(void)
 
 static void x86_64_start_kernel(void)
 {
-	x86_init_fn_sort(__tbl_x86_start_init_fns, __tbl_x86_end_init_fns);
-	x86_init_fn_check(__tbl_x86_start_init_fns, __tbl_x86_end_init_fns);
-
+	x86_init_fn_init_tables();
 	x86_init_fn_early_init();
 
 	x86_64_start_reservations();

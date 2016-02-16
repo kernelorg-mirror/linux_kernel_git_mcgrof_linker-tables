@@ -3,6 +3,9 @@
    Copying and distribution of this script, with or without modification,
    are permitted in any medium without royalty provided the copyright
    notice and this notice are preserved.  */
+
+#include <linux/sections.h>
+
 OUTPUT_FORMAT("elf64-x86-64", "elf64-x86-64",
 	      "elf64-x86-64")
 OUTPUT_ARCH(i386:x86-64)
@@ -58,6 +61,9 @@ SECTIONS
     *(.text.exit .text.exit.*)
     *(.text.startup .text.startup.*)
     *(.text.hot .text.hot.*)
+    *(SORT(SECTION_TBL_ALL(SECTION_TEXT)))
+    *(SORT(SECTION_TBL_ALL(SECTION_INIT)))
+    *(SORT(SECTION_TBL_ALL(SECTION_INIT_CALL)))
     *(.text .stub .text.* .gnu.linkonce.t.*)
     /* .gnu.warning sections are handled specially by elf32.em.  */
     *(.gnu.warning)
@@ -69,7 +75,14 @@ SECTIONS
   PROVIDE (__etext = .);
   PROVIDE (_etext = .);
   PROVIDE (etext = .);
-  .rodata         : { *(.rodata) *(SORT(.rodata.*)) *(.gnu.linkonce.r.*) }
+  .rodata         :
+  {
+	*(.rodata)
+	*(SORT(.rodata.*))
+	*(SORT(SECTION_TBL_ALL(SECTION_RODATA)))
+	*(SORT(SECTION_TBL_ALL(SECTION_INIT_RODATA)))
+	*(.gnu.linkonce.r.*)
+  }
   .rodata1        : { *(.rodata1) }
   .eh_frame_hdr : { *(.eh_frame_hdr) }
   .eh_frame       : ONLY_IF_RO { KEEP (*(.eh_frame)) }
@@ -146,37 +159,13 @@ SECTIONS
   .data           :
   {
     *(.data .data.* .gnu.linkonce.d.*)
+    *(SORT(SECTION_TBL_ALL(SECTION_DATA)))
+    *(SORT(SECTION_TBL_ALL(SECTION_INIT_DATA)))
     SORT(CONSTRUCTORS)
   }
   .data1          : { *(.data1) }
   _edata = .; PROVIDE (edata = .);
   . = .;
-
-  .tbl            : {
-
-	/*
-	 * x86 generic init solution: this will sort all order levels
-	 * lexicographically. Something like SORT_BY_INIT_PRIORITY()
-	 * which sorts specifically on numeric order is desirable but
-	 * that would impose a change on binutils to generalize
-	 * SORT_BY_INIT_PRIORITY() for any section, SORT_BY_INIT_PRIORITY()
-	 * is specific to the init sections, and that would also mean having
-	 * a bump on requirments for building Linux. Using SORT() should
-	 * suffice, * its what gpxe uses. For things in the same order
-	 * level we rely on order in the C file, and also order on the
-	 * Makefile. Since this solution also embraces the IOMMU init solution
-	 * it has further sorting semantics implemented in C and its semantics
-	 * are defined in x86_init_fn.h and implemented in sort-init.c.
-	 */
-	__tbl_x86_start_init_fns = .;
-	*(SORT(.tbl.x86_init_fns.*))
-	__tbl_x86_end_init_fns = .;
-
-	/* ... etc ... */
-
-	/* You would add other tables here as needed */
-  }
-  . = ALIGN(8);
 
   __bss_start = .;
   .bss            :

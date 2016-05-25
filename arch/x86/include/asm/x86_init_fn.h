@@ -128,7 +128,7 @@ enum x86_init_fn_flags {
 	INIT_DETECTED = BIT(1),
 };
 
-DECLARE_LINKTABLE_INIT_DATA(struct x86_init_fn, x86_init_fns);
+DECLARE_LINKTABLE_DATA(struct x86_init_fn, x86_init_fns);
 
 /* Init order levels, we can start at 01 but reserve 01-09 for now */
 #define X86_INIT_ORDER_EARLY	10

@@ -40,7 +40,7 @@
 			     section(SECTION_TBL(SECTION_DATA, name, level))))
 
 #define LINKTABLE_TEXT_WEAK(name, level)				\
-	      __typeof__(name[0])					\
+	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
 			     __aligned__(LINKTABLE_ALIGNMENT(name)),	\
@@ -55,7 +55,7 @@
 			     section(SECTION_TBL(SECTION_RODATA, name, level))))
 
 #define LINKTABLE_INIT_WEAK(name, level)					\
-	      __typeof__(name[0])					\
+	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
 			     __aligned__(LINKTABLE_ALIGNMENT(name)),	\
@@ -69,7 +69,7 @@
 			     section(SECTION_TBL(SECTION_INIT_DATA, name, level))))
 
 #define LINKTABLE_TEXT(name, level)					\
-	      __typeof__(name[0])					\
+	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     __aligned__(LINKTABLE_ALIGNMENT(name)),	\
 			     section(SECTION_TBL(SECTION_TEXT, name, level))))
@@ -86,7 +86,7 @@
 			     section(SECTION_TBL(SECTION_RODATA, name, level))))
 
 #define LINKTABLE_INIT(name, level)					\
-	      __typeof__(name[0])					\
+	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     __aligned__(LINKTABLE_ALIGNMENT(name)),	\
 			     section(SECTION_TBL(SECTION_INIT, name, level))))
@@ -97,7 +97,7 @@
 			     section(SECTION_TBL(SECTION_INIT_DATA, name, level))))
 
 #define DECLARE_LINKTABLE_TEXT(type, name)				\
-	 extern type name[], name##__end[];
+	 extern const type name[], name##__end[];
 
 #define DECLARE_LINKTABLE_DATA(type, name)				\
 	 extern type name[], name##__end[];
@@ -106,7 +106,7 @@
 	 extern const type name[], name##__end[];
 
 #define DECLARE_LINKTABLE_INIT(type, name)				\
-	 extern type name[], name##__end[];
+	 extern const type name[], name##__end[];
 
 #define DECLARE_LINKTABLE_INIT_DATA(type, name)				\
 	 extern type name[], name##__end[];

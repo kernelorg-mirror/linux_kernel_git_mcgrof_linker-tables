@@ -102,13 +102,13 @@ static void x86_init_fn_check(struct x86_init_fn *start,
 
 void __ref x86_init_fn_init_tables(void)
 {
-	unsigned int num_inits = LINKTABLE_SIZE(x86_init_fns);
+	unsigned int num_inits = SECTION_RANGE_SIZE(x86_init_fns);
 
 	if (!num_inits)
 		return;
 
-	x86_init_fn_sort(LINKTABLE_START(x86_init_fns),
-			 LINKTABLE_END(x86_init_fns));
-	x86_init_fn_check(LINKTABLE_START(x86_init_fns),
-			  LINKTABLE_END(x86_init_fns));
+	x86_init_fn_sort(SECTION_RANGE_START(x86_init_fns),
+			 SECTION_RANGE_END(x86_init_fns));
+	x86_init_fn_check(SECTION_RANGE_START(x86_init_fns),
+			  SECTION_RANGE_END(x86_init_fns));
 }

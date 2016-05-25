@@ -4,12 +4,12 @@
 
 #include <linux/pci.h>
 
-DECLARE_LINKTABLE_RO(struct pci_fixup, pci_fixup_early);
+DECLARE_LINKTABLE(struct pci_fixup, pci_fixup_early);
 
 void early_init_pci(void) {
 
 	const struct pci_fixup *fixup;
-	unsigned int tbl_size =  LINKTABLE_SIZE(pci_fixup_early);
+	unsigned int tbl_size = LINUX_SECTION_SIZE(pci_fixup_early);
 
 	pr_info("PCI fixup size: %d\n", tbl_size);
 

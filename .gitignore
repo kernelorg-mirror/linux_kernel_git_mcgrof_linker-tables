@@ -2,3 +2,5 @@ main
 *.o
 *.swp
 parse-bzimage
+arch/x86/kernel/vmlinux.lds
+*.patch

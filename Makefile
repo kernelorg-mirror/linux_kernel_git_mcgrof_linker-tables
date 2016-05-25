@@ -1,8 +1,9 @@
 CFLAGS += -O2 -g
 CFLAGS += -std=gnu99 -Wall -Werror
-CFLAGS += -I include/ -I arch/x86/include/
+INCLUDES = -I include/ -I arch/x86/include/
+CFLAGS += $(INCLUDES)
 
-CFLAGS +=-Wl,-Tarch/x86/kernel/vmlinux.lds.S
+CFLAGS +=-Wl,-Tarch/x86/kernel/vmlinux.lds
 
 ifeq ($(V),1)
 	Q=
@@ -12,7 +13,12 @@ else
 	NQ=@echo
 endif
 
-all: main parse-bzimage
+all: arch/x86/kernel/vmlinux.lds main parse-bzimage
+
+arch/x86/kernel/vmlinux.lds: arch/x86/kernel/vmlinux.lds.S
+	$(NQ) '  LD  ' $@
+	$(Q)$(CC) $(CFLAGS) $(INCLUDES) -E -P \
+		-D__ASSEMBLY__ -DLINKER_SCRIPT -o $@ $<
 
 %.o: %.c *.h
 	$(NQ) '  CC  ' $@
@@ -53,4 +59,4 @@ main: $(OBJS)
 	$(Q)$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^
 
 clean:
-	rm -f main parse-bzimage *.o
+	rm -f main parse-bzimage *.o arch/x86/kernel/vmlinux.lds

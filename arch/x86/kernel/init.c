@@ -24,7 +24,7 @@ void x86_init_fn_early_init(void)
 	int ret;
 	struct x86_init_fn *init_fn;
 
-	unsigned int num_inits = SECTION_RANGE_SIZE(x86_init_fns);
+	unsigned int num_inits = LINUX_SECTION_SIZE(x86_init_fns);
 
 	pr_info("Number of init entries: %d\n", num_inits);
 

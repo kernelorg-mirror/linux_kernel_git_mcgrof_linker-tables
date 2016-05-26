@@ -2,12 +2,18 @@
 #define _LINUX_SECTIONS_H
 
 #define SECTION_RODATA			.rodata
-#define SECTION_DATA			.data
 #define SECTION_TEXT			.text
+#define SECTION_DATA			.data
 #define SECTION_INIT			.init.text
 #define SECTION_INIT_DATA		.init.data
 #define SECTION_INIT_RODATA		.init.rodata
 #define SECTION_INIT_CALL		.initcall
+#define SECTION_EXIT			.exit.text
+#define SECTION_EXIT_DATA		.exit.data
+#define SECTION_EXIT_CALL		.exitcall.exit
+#define SECTION_REF			.ref.text
+#define SECTION_REF_DATA		.ref.data
+#define SECTION_REF_RODATA		.ref.rodata
 
 #ifndef __ASSEMBLY__
 

@@ -1,5 +1,6 @@
 CFLAGS += -O2 -g
 CFLAGS += -std=gnu99 -Wall -Werror
+CFLAGS += -DCONFIG_KPROBES
 INCLUDES = -I include/ -I arch/x86/include/
 CFLAGS += $(INCLUDES)
 
@@ -42,6 +43,7 @@ OBJS =  arch/x86/kernel/sort-init.o \
 	memory.o \
 	kasan.o\
 	arch/x86/kernel/init.o \
+	kprobes.o \
 	pci.o \
 	pci-quirks.o \
 	beta.o \

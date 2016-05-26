@@ -64,6 +64,8 @@ SECTIONS
     *(SORT(SECTION_TBL_ALL(SECTION_TEXT)))
     *(SORT(SECTION_TBL_ALL(SECTION_INIT)))
     *(SORT(SECTION_TBL_ALL(SECTION_INIT_CALL)))
+    *(SORT(SECTION_TBL_ALL(SECTION_EXIT)))
+    *(SORT(SECTION_TBL_ALL(SECTION_EXIT_CALL)))
     *(.text .stub .text.* .gnu.linkonce.t.*)
     /* .gnu.warning sections are handled specially by elf32.em.  */
     *(.gnu.warning)
@@ -81,6 +83,7 @@ SECTIONS
 	*(SORT(.rodata.*))
 	*(SORT(SECTION_TBL_ALL(SECTION_RODATA)))
 	*(SORT(SECTION_TBL_ALL(SECTION_INIT_RODATA)))
+	*(SORT(SECTION_TBL_ALL(SECTION_REF_RODATA)))
 	*(.gnu.linkonce.r.*)
   }
   .rodata1        : { *(.rodata1) }
@@ -161,6 +164,8 @@ SECTIONS
     *(.data .data.* .gnu.linkonce.d.*)
     *(SORT(SECTION_TBL_ALL(SECTION_DATA)))
     *(SORT(SECTION_TBL_ALL(SECTION_INIT_DATA)))
+    *(SORT(SECTION_TBL_ALL(SECTION_REF_DATA)))
+    *(SORT(SECTION_TBL_ALL(SECTION_EXIT_DATA)))
     SORT(CONSTRUCTORS)
   }
   .data1          : { *(.data1) }

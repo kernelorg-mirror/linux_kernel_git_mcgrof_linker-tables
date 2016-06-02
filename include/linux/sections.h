@@ -25,9 +25,11 @@
  *
  * Without this, at least on i386, it has been observed that on second pass
  * ld may align some symbols to a 4 byte boundary, whereas nm output shifts
- * some of these symbols out of place inconsistently. Refer to commit
- * 6d30e3a8995c9 ("kbuild: Avoid inconsistent kallsyms data"), for more
- * details.
+ * some of these symbols out of place inconsistently. The second ld pass is
+ * done when generating System.map.
+ *
+ * Refer to commit 6d30e3a8995c9 ("kbuild: Avoid inconsistent kallsyms data"),
+ * for more details.
  */
 #define LINUX_SECTION_ALIGN_FUNC	8
 

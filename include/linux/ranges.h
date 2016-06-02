@@ -15,13 +15,13 @@
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
-			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
+			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
 			     section(SECTION_TBL(__section, name, ))))
 
 #define SECTION_RANGE_END(name, __section)				\
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
-			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
+			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
 			     section(SECTION_TBL(__section, name, ~))))
 
 #define DEFINE_SECTION_RANGE(name, section)				\
@@ -37,6 +37,7 @@
  */
 #define SECTION_RANGE_ORDER	any
 #define __LINUX_SECTION(section, name)					\
-	__attribute__((__section__(SECTION_TBL(section, name, SECTION_RANGE_ORDER))))
+	__attribute__((__aligned__(LINUX_SECTION_ALIGN_FUNC),		\
+		       __section__(SECTION_TBL(section, name, SECTION_RANGE_ORDER))))
 
 #endif /* _LINUX_RANGES_H */

@@ -1,3 +1,4 @@
+#include <linux/kernel.h>
 #include <linux/tables.h>
 #include <asm/x86_init_fn.h>
 #include <linux/ranges.h>
@@ -34,6 +35,8 @@ void early_init_kprobes(void)
 {
 	unsigned long addr;
 
+	pr_info("Initializing kprobes ...\n");
+
 	addr = (unsigned long) &test_kprobe_0001;
 
 	test_kprobe_addr("test_kprobe_0001", addr, true);
@@ -41,6 +44,8 @@ void early_init_kprobes(void)
 	addr = (unsigned long) &test_kprobe_0002;
 
 	test_kprobe_addr("test_kprobe_0002", addr, false);
+
+	pr_info("Completed initializing kprobes !\n");
 }
 
-X86_INIT_EARLY_ALL(kprobes, NULL, NULL, early_init_kprobes, NULL, NULL);
+x86_init_early_all(early_init_kprobes);

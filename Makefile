@@ -38,10 +38,10 @@ parse-bzimage: parse-bzimage.c
 # *(SORT(SECTION_TBL_ALL(SECTION_INIT_DATA)))
 #
 # The name of the struct places no effect to the actual linker order.
-OBJS =  arch/x86/kernel/sort-init.o \
+OBJS =  \
 	arch/x86/kernel/head64.c \
-	memory.o \
 	kasan.o\
+	memory.o \
 	arch/x86/kernel/init.o \
 	kernel/locking/mutex.o \
 	kernel/locking/spinlock.o \

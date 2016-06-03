@@ -3,6 +3,8 @@
 
 #include <linux/sections.h>
 
+#define __section(S)	__attribute__ ((__section__(#S)))
+
 #ifdef CONFIG_KPROBES
 #define __kprobes	__LINUX_SECTION(SECTION_TEXT, kprobes)
 #endif

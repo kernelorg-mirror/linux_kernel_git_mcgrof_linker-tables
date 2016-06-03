@@ -46,6 +46,7 @@ OBJS =  arch/x86/kernel/sort-init.o \
 	arch/x86/kernel/init.o \
 	kernel/locking/mutex.o \
 	kernel/locking/spinlock.o \
+	kernel/workqueue.o \
 	kprobes.o \
 	pci.o \
 	pci-quirks.o \

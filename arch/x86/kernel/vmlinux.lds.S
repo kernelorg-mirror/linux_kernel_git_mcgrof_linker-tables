@@ -66,7 +66,6 @@ SECTIONS
     *(SORT(SECTION_TBL_ALL(SECTION_INIT_CALL)))
     *(SORT(SECTION_TBL_ALL(SECTION_EXIT)))
     *(SORT(SECTION_TBL_ALL(SECTION_EXIT_CALL)))
-    *(SECTION_SCHED)
     *(.text .stub .text.* .gnu.linkonce.t.*)
     /* .gnu.warning sections are handled specially by elf32.em.  */
     *(.gnu.warning)

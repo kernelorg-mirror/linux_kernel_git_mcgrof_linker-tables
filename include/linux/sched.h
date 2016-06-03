@@ -1,6 +1,9 @@
 #ifndef _LINUX_SCHED_H
 #define _LINUX_SCHED_H
 
-#define __sched		__attribute__((__section__(SECTION_SCHED)))
+#include <linux/ranges.h>
+
+DECLARE_SECTION_RANGE(sched_text);
+#define __sched		__LINUX_SECTION(SECTION_TEXT, sched_text)
 
 #endif /* _LINUX_SCHED_H */

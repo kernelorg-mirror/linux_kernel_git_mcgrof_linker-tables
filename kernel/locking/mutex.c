@@ -1,6 +1,8 @@
 #include <linux/kernel.h>
 #include <linux/mutex.h>
 
+DEFINE_SECTION_RANGE(sched_text, SECTION_TEXT);
+
 void __sched mutex_init(struct mutex *lock)
 {
 	int r;

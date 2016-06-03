@@ -15,8 +15,6 @@
 /* no equivalent on userspace yet */
 #define __ref
 
-#define BIT(nr)		(1UL << (nr))
-
 #define pr_info(fmt, ...) printf(fmt, ##__VA_ARGS__)
 
 #define BUG() do {										\

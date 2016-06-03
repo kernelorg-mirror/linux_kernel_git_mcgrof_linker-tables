@@ -4,6 +4,7 @@
 #include <linux/types.h>
 #include <linux/kernel.h>
 #include <linux/tables.h>
+#include <linux/bitops.h>
 
 #include <asm/bootparam.h>
 

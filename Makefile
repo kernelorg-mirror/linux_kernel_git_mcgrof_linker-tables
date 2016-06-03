@@ -52,7 +52,7 @@ OBJS =  \
 	pci-quirks.o \
 	beta.o \
 	alpha.o \
-	driver.o \
+	drivers/acme.o \
 	xen.o \
 	xen-driver.o \
 	main.o

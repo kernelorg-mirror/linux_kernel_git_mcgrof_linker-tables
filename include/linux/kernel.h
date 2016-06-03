@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <unistd.h>
 
 /* Not everyone customizes this so leave it as-is for userspace */
@@ -31,3 +32,5 @@ while (0)
 	}											\
 }												\
 while (0)
+
+#define __used		__attribute__((__used__))

@@ -62,28 +62,19 @@
 #define DECLARE_LINUX_SECTION_RO(type, name)				\
 	 extern const type name[], name##__end[];
 
-#define __SECTION_TBL(section, name, level)				\
-	#section ".tbl." #name "." #level
+#define __SECTION_TYPE(section, type, name, level)			\
+	#section "." #type "." #name "." #level
 
-#define SECTION_TBL(section, name, level)                         	\
-	__SECTION_TBL(section, name, level)
+#define SECTION_TYPE(section, type, name, level)                       	\
+	__SECTION_TYPE(section, type, name, level)
+
+#define SECTION_ORDER_ANY	any
 
 #endif /* __ASSEMBLY__ */
 
 /*
  * This section is for use on linker scripts and helpers
  */
-
-/*
- *
- * Without this you end up with the section macro
- * as part of the name
- */
-#define ___SECTION_TBL(section, name)					\
-	section##.tbl.##name
-
-/* glob to capture all linker table uses for this section */
-#define SECTION_TBL_ALL(section)					\
-	___SECTION_TBL(section,*)
-
+#define SECTION_TYPE_ALL(section, type)					\
+	section##.##type.*
 #endif /* _LINUX_SECTIONS_H */

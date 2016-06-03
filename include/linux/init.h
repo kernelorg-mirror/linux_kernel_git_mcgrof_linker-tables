@@ -31,7 +31,7 @@ DECLARE_LINKTABLE_DATA(exitcall_t, exit_calls);
 #define __initcall(fn)				device_initcall(fn)
 
 #define __exitcall(fn)							\
-	static LINKTABLE_INIT_DATA(exit_calls, any)			\
+	static LINKTABLE_INIT_DATA(exit_calls, SECTION_ORDER_ANY)	\
 	__exitcall_##fn = fn;
 
 #endif

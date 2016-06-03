@@ -3,6 +3,13 @@
 
 #include <linux/sections.h>
 
+#define SECTION_TYPE_TABLES	tables
+
+#ifndef __ASSEMBLY__
+
+#define SECTION_TBL(section, name, level)				\
+	SECTION_TYPE(section, SECTION_TYPE_TABLES, name, level)
+
 /*
  * Linux linker tables
  *
@@ -151,5 +158,10 @@ do {									\
 		err = (tbl[i]).func (args);				\
 		err; \
 })
+
+#endif /* __ASSEMBLY__ */
+
+#define SECTION_TBL_ALL(section)					\
+	SECTION_TYPE_ALL(section,SECTION_TYPE_TABLES)
 
 #endif /* _LINUX_LINKER_TABLES_H */

@@ -62,4 +62,5 @@ main: $(OBJS)
 	$(Q)$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^
 
 clean:
+	find ./ -name \*.o | xargs rm -f
 	rm -f main parse-bzimage *.o arch/x86/kernel/vmlinux.lds

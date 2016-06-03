@@ -1,6 +1,7 @@
 #ifndef __LINUX_MUTEX_H
 #define __LINUX_MUTEX_H
 
+#include <linux/sched.h>
 #include <pthread.h>
 
 struct mutex {

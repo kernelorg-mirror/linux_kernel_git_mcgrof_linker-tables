@@ -1,7 +1,7 @@
 #include <linux/kernel.h>
 #include <linux/mutex.h>
 
-void mutex_init(struct mutex *lock)
+void __sched mutex_init(struct mutex *lock)
 {
 	int r;
 
@@ -10,17 +10,17 @@ void mutex_init(struct mutex *lock)
 		BUG_ON(r);
 }
 
-void mutex_destroy(struct mutex *lock)
+void __sched mutex_destroy(struct mutex *lock)
 {
 	pthread_mutex_destroy(&lock->lock);
 }
 
-void mutex_lock(struct mutex *lock)
+void __sched mutex_lock(struct mutex *lock)
 {
 	pthread_mutex_lock(&lock->lock);
 }
 
-void mutex_unlock(struct mutex *lock)
+void __sched mutex_unlock(struct mutex *lock)
 {
 	pthread_mutex_unlock(&lock->lock);
 }

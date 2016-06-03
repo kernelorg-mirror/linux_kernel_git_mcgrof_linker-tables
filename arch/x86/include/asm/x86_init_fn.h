@@ -2,21 +2,20 @@
 #define __X86_INIT_TABLES_H
 
 #include <linux/types.h>
-#include <linux/kernel.h>
 #include <linux/tables.h>
-#include <linux/bitops.h>
 
+#include <linux/init.h>
+#include <linux/bitops.h>
 #include <asm/bootparam.h>
 
 /**
  * struct x86_init_fn - x86 generic kernel init call
  *
- * Linux x86 features vary in complexity, features may require work
- * done at different levels of the full x86 init sequence. Today there
- * are also two different possible entry points for Linux on x86, one for
- * bare metal, KVM and Xen HVM, and another for Xen PV guests / dom0.
- * Assuming bootloader has set up 64-bit mode, roughly the x86 init sequence
- * follows this path:
+ * Linux x86 features vary in complexity, features may require work done at
+ * different levels of the full x86 init sequence. Today there are also two
+ * different possible entry points for Linux on x86, one for bare metal, KVM
+ * and Xen HVM, and another for Xen PV guests / dom0.  Assuming a bootloader
+ * has set up 64-bit mode, roughly the x86 init sequence follows this path:
  *
  * Bare metal, KVM, Xen HVM                      Xen PV / dom0
  *       startup_64()                             startup_xen()
@@ -34,28 +33,43 @@
  * x86_64_start_kernel() and xen_start_kernel() are the respective first C code
  * entry starting points. The different entry points exist to enable Xen to
  * skip a lot of hardware setup already done and managed on behalf of the
- * hypervisor. The different levels of init calls exist to account for these
- * slight differences but also share a common entry x86 specific path,
- * x86_64_start_reservations().
+ * hypervisor, we refer to this as "paravirtualization yielding". The different
+ * levels of init calls on the x86 init sequence exist to account for these
+ * slight differences and requirements. These different entry points also share
+ * a common entry x86 specific path, x86_64_start_reservations().
  *
- * A generic x86 feature can have different initialization calls, one on
- * each different init sequence, but must also address both entry points in
- * order to work properly across the board on all supported x86
- * subarchitectures. x86 features can also have dependencies on other setup
- * code or features. Using struct x86_init_fn x86 feature developers must
- * annotate supported subarchitectures, dependencies and also declare
- * a two-digit decimal number to impose an ordering relative to other
- * features when required.
+ * A generic x86 feature can have different initialization calls, one on each
+ * of the different main x86 init sequences, but must also address both entry
+ * points in order to work properly across the board on all supported x86
+ * subarchitectures. Since x86 features can also have dependencies on other
+ * setup code or features, x86 features can at times be subordinate to other
+ * x86 features, or conditions. struct x86_init_fn enables feature developers
+ * to annotate dependency relationships to ensure subsequent init calls only
+ * run once a subordinate's dependencies have run. When needed custom
+ * dependency requirements can also be spelled out through a custom dependency
+ * checker. In order to account for the dual entry point nature of x86-64 Linux
+ * for "paravirtualization yielding" and to make annotations for support for
+ * these explicit each struct x86_init_fn must specify supported
+ * subarchitectures. The earliest x86-64 code can read the subarchitecture
+ * though is after load_idt(), as such the earliest we can currently rely on
+ * subarchitecture for semantics and a common init sequences is on the shared
+ * common x86_64_start_reservations().  Each struct x86_init_fn is associated
+ * with a specific special link order number which has been careflly thought
+ * out by x86 maintainers. You should pick a link order level associated with
+ * the specific directory your code lies in, a respective macro is used to
+ * build association to a link oder with a routine, you should use one of the
+ * provided x86_init_*() macros. You should not use __x86_init() directly.
  *
- * @order_level: linker order level, this corresponds to the table
- * 	section sub-table index, we record this only for semantic
- * 	validation purposes.
- * @supp_hardware_subarch: Must be set, it represents the bitmask of supported
+ * x86_init_fn enables strong semantics and dependencies to be defined and
+ * implemented on the full x86 initialization sequence.
+ *
+ * @supp_hardware_subarch: must be set, it represents the bitmask of supported
  *	subarchitectures.  We require each struct x86_init_fn to have this set
  *	to require developer considerations for each supported x86
  *	subarchitecture and to build strong annotations of different possible
  *	run time states particularly in consideration for the two main
- *	different entry points for x86 Linux.
+ *	different entry points for x86 Linux, to account for paravirtualization
+ *	yielding.
  *
  *	The subarchitecture is read by the kernel at early boot from the
  *	struct boot_params hardware_subarch. Support for the subarchitecture
@@ -84,155 +98,79 @@
  *
  *		BIT(X86_SUBARCH_PC) |
  *		BIT(X86_SUBARCH_XEN);
- * @detect: if set returns true if the feature has been detected to be
- *	required, it returns false if the feature has been detected to
- *	not be required.
- * @depend: if set this set of init routines must be called prior to the
- * 	init routine who's respective detect routine we have set this
- * 	depends callback to. This is only used for sorting purposes.
- *	If you do not have a depend callback set its assumed the order level
- *	(__x86_init_fn(level)) set by the init routine suffices to set the order
- *	for when the feature's respective callbacks are called with respect to
- *	other calls. Sorting of init calls between on the same order level is
- *	determined by linker order, determined by order listed on the Makefile.
- * @early_init: if set would be run during before x86_64_start_reservations().
- *	Memory is not yet available.
- * @setup_arch: if set would be run during setup_arch().
- * @late_init: if set would be run right before init is spawned. You can count
- * 	on memory being set up.
- * @flags: private internal flags
+ *
+ * @early_init: required, routine which will run in x86_64_start_reservations()
+ *	after we ensure boot_params.hdr.hardware_subarch is accessible and
+ *	properly set. Memory is not yet available. This the earliest we can
+ *	currently define a common shared callback since all callbacks need to
+ *	check for boot_params.hdr.hardware_subarch and this becomes accessible
+ *	on x86-64 until after load_idt().
  */
 struct x86_init_fn {
-	__u32 order_level;
 	__u32 supp_hardware_subarch;
-	bool (*detect)(void);
-	bool (*depend)(void);
 	void (*early_init)(void);
-	void (*setup_arch)(void);
-	void (*late_init)(void);
-	const char *name;
-	__u32 flags;
-};
-
-/**
- * enum x86_init_fn_flags: private flags for init sequences
- *
- * INIT_FINISH_IF_DETECTED: tells the core that once this init sequence
- *	has completed it can break out of the loop for init sequences on
- *	its own level.
- * INIT_DETECTED: the x86 core has determined that this
- * 	init sequence has been detected and it all of its callbacks
- * 	must be run during initialization.
- */
-enum x86_init_fn_flags {
-	INIT_FINISH_IF_DETECTED = BIT(0),
-	INIT_DETECTED = BIT(1),
 };
 
 DECLARE_LINKTABLE_DATA(struct x86_init_fn, x86_init_fns);
 
-/* Init order levels, we can start at 01 but reserve 01-09 for now */
-#define X86_INIT_ORDER_EARLY	10
-#define X86_INIT_ORDER_NORMAL	30
-#define X86_INIT_ORDER_LATE	50
+/* Init order levels, we can start at 0000 but reserve 0000-0999 for now */
 
-#define X86_INIT(__name,						\
-		 __level,						\
-		 __supp_hardware_subarch,				\
-		 __detect,						\
-		 __depend,						\
-		 __early_init,						\
-		 __setup_arch,						\
-		 __late_init)						\
-	static LINKTABLE_INIT_DATA(x86_init_fns, __level)		\
+/*
+ * X86_INIT_ORDER_EARLY - early kernel init code
+ *
+ * This consists of the first parts of the Linux kernel executed.
+ */
+#define X86_INIT_ORDER_EARLY	1000
+
+/* X86_INIT_ORDER_PLATFORM - platform kernel code
+ *
+ * Code the kernel needs to initialize under arch/x86/platform/
+ * early in boot.
+ */
+#define X86_INIT_ORDER_PLATFORM	3000
+
+/*
+ * Use LTO_REFERENCE_INITCALL just in case of issues with old versions of gcc.
+ * This might not be needed for linker tables due to how we compartamentalize
+ * sections and then order them at linker time, but just in case.
+ */
+
+#define __x86_init(__level,						\
+		   __supp_hardware_subarch,				\
+		   __early_init)					\
+	static LINKTABLE_INIT_DATA(x86_init_fns, __level)			\
 	__x86_init_fn_##__early_init = {				\
-		.order_level = __level,					\
 		.supp_hardware_subarch = __supp_hardware_subarch,	\
-		.detect = __detect,					\
-		.depend = __depend,					\
 		.early_init = __early_init,				\
-		.setup_arch = __setup_arch,				\
-		.late_init = __late_init,				\
-		.name = #__name,					\
-	};
+	};								\
+	LTO_REFERENCE_INITCALL(__x86_init_fn_##__early_init);
 
-#define X86_INIT_EARLY(__name,						\
-		       __supp_hardware_subarch,				\
-		       __detect,					\
-		       __depend,					\
-		       __early_init,					\
-		       __setup_arch,					\
-		       __late_init)					\
-	X86_INIT(__name, X86_INIT_ORDER_EARLY, __supp_hardware_subarch,	\
-		 __detect, __depend,					\
-		 __early_init, __setup_arch, __late_init);
+#define x86_init_early(__supp_hardware_subarch,				\
+		       __early_init)					\
+	__x86_init(X86_INIT_ORDER_EARLY, __supp_hardware_subarch,	\
+		   __early_init);
 
-#define X86_INIT_NORMAL(__name,						\
-		       __supp_hardware_subarch,				\
-		       __detect,					\
-		       __depend,					\
-		       __early_init,					\
-		       __setup_arch,					\
-		       __late_init)					\
-	X86_INIT(__name, X86_INIT_ORDER_NORMAL, __supp_hardware_subarch,\
-		 __detect, __depend,					\
-		 __early_init, __setup_arch, __late_init);
+#define x86_init_platform(__supp_hardware_subarch,			\
+		       __early_init)					\
+	__x86_init(__name, X86_INIT_ORDER_PLATFORM, __supp_hardware_subarch,\
+		   __early_init);
 
-#define X86_INIT_EARLY_ALL(__name,					\
-			   __detect,					\
-			   __depend,					\
-			   __early_init,				\
-			   __setup_arch,				\
-			   __late_init)					\
-	X86_INIT_EARLY(__name, X86_SUBARCH_ALL_SUBARCHS,		\
-		       __detect, __depend,				\
-		       __early_init, __setup_arch, __late_init);
+#define x86_init_early_all(__early_init)				\
+	x86_init_early(X86_SUBARCH_ALL_SUBARCHS,			\
+		       __early_init);
 
-#define X86_INIT_EARLY_PC(__name,					\
-			  __detect,					\
-			  __depend,					\
-			  __early_init,					\
-			  __setup_arch,					\
-			  __late_init)					\
-	X86_INIT_EARLY(__name, BIT(X86_SUBARCH_PC),			\
-		 __detect, __depend,					\
-		 __early_init, __setup_arch, __late_init);
+#define x86_init_early_pc(__early_init)					\
+	x86_init_early(BIT(X86_SUBARCH_PC),				\
+		       __early_init);
 
-#define X86_INIT_NORMAL_ALL(__name,					\
-			    __detect,					\
-			    __depend,					\
-			    __early_init,				\
-			    __setup_arch,				\
-			    __late_init)				\
-	X86_INIT_NORMAL(__name, X86_SUBARCH_ALL_SUBARCHS,		\
-		        __detect, __depend,				\
-		        __early_init, __setup_arch, __late_init);
-
-#define X86_INIT_NORMAL_PC(__name,					\
-			   __detect,					\
-			   __depend,					\
-			   __early_init,				\
-			   __setup_arch,				\
-			   __late_init)					\
-	X86_INIT_NORMAL(__name, BIT(X86_SUBARCH_PC),			\
-		        __detect, __depend,				\
-		        __early_init, __setup_arch, __late_init);
-
-
-#define X86_INIT_NORMAL_XEN(__name,					\
-			    __detect,					\
-			    __depend,					\
-			    __early_init,				\
-			    __setup_arch,				\
-			    __late_init)				\
-	X86_INIT_NORMAL(__name, BIT(X86_SUBARCH_XEN),			\
-		        __detect, __depend,				\
-		        __early_init, __setup_arch, __late_init);
-
+#define x86_init_early_xen(__early_init)				\
+	x86_init_early(BIT(X86_SUBARCH_XEN),				\
+		       __early_init);
+/**
+ * x86_init_fn_early_init: call all early_init() callbacks
+ *
+ * This calls all early_init() callbacks on the x86_init_fns linker table.
+ */
 void x86_init_fn_early_init(void);
-void x86_init_fn_setup_arch(void);
-void x86_init_fn_late_init(void);
-
-void x86_init_fn_init_tables(void);
 
 #endif /* __X86_INIT_TABLES_H */

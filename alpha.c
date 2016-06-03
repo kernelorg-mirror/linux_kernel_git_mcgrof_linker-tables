@@ -1,10 +1,9 @@
-#include <stdio.h>
-#include <unistd.h>
-
 #include <linux/kernel.h>
 #include <asm/x86_init_fn.h>
 
 static void early_init_alpha(void) {
+	pr_info("Initializing alpha ...\n");
+	pr_info("Completed initializing alpha !\n");
 }
 
-X86_INIT_EARLY_PC(alpha, NULL, NULL, early_init_alpha, NULL, NULL);
+x86_init_early_pc(early_init_alpha);

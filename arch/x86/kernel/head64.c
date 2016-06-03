@@ -1,3 +1,4 @@
+#include <linux/kernel.h>
 #include <linux/tables.h>
 
 #include <asm/x86_init_fn.h>
@@ -35,7 +36,6 @@ void x86_64_start_reservations(void)
 
 static void x86_64_start_kernel(void)
 {
-	x86_init_fn_init_tables();
 	x86_init_fn_early_init();
 
 	x86_64_start_reservations();
@@ -49,10 +49,10 @@ void startup_64(void)
 
 void setup_arch(void)
 {
-	x86_init_fn_setup_arch();
+	/* TODO: x86_init_fn_setup_arch(); */
 }
 
 void late_init(void)
 {
-	x86_init_fn_late_init();
+	/* TODO: x86_init_fn_late_init(); */
 }

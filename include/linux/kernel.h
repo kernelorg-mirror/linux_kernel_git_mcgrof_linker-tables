@@ -15,7 +15,13 @@
 /* no equivalent on userspace yet */
 #define __ref
 
-#define pr_info(fmt, ...) printf(fmt, ##__VA_ARGS__)
+#ifndef pr_fmt
+#define pr_fmt(fmt)	fmt
+#endif
+
+#define pr_info(fmt, ...)	printf(pr_fmt(fmt), ##__VA_ARGS__)
+#define pr_err(fmt, ...)	printf(pr_fmt(fmt), ##__VA_ARGS__)
+#define pr_debug(fmt, ...)	printf(pr_fmt(fmt), ##__VA_ARGS__)
 
 #define BUG() do {										\
 	fprintf(stderr, "----------------------------------------------------------\n");	\

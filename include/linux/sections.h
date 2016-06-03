@@ -14,6 +14,7 @@
 #define SECTION_REF			.ref.text
 #define SECTION_REF_DATA		.ref.data
 #define SECTION_REF_RODATA		.ref.rodata
+#define SECTION_SCHED			.sched.text
 
 #ifndef __ASSEMBLY__
 

@@ -1,3 +1,6 @@
+#ifndef _LINUX_KERNEL_H
+#define _LINUX_KERNEL_H
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -34,3 +37,5 @@ while (0)
 while (0)
 
 #define __used		__attribute__((__used__))
+
+#endif /* _LINUX_KERNEL_H */

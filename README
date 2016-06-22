@@ -20,6 +20,68 @@ Emulate xen boot:
 
 ./main -x
 
+Section ranges and tables
+=========================
+
+There are standard ELF sections and over time Linux has defined a series of
+custom ELF sections which are now de facto Linux sections. Together we refer
+to these as Linux ELF sections. History shows there are two forms in which Linux
+sections can be used for:
+
+ o Section ranges - typically used for grouping a set of executable functions
+ o Section tables - typically used for grouping a set of data structures
+
+In order to help build concrete and clean, separate semantics for both, we
+provide separate helpers for code to declare and use them.  There is also
+a common set of helpers which both make use of, this is provided in
+include/linux/sections.h -- the file consists of of all known Linux ELF
+sections, a few helpers used for alignment, size, and building section names.
+Two common set of helpers are used to help distinguish whether or not a
+particular section range or section table is const or not:
+
+#define DECLARE_LINUX_SECTION(type, name)				\
+	extern type name[], name##__end[];
+
+#define DECLARE_LINUX_SECTION_RO(type, name)				\
+	extern const type name[], name##__end[];
+
+Linux section ranges only use DECLARE_LINUX_SECTION_RO(). So the only thing
+else needed is to be able to specify the actual Linux section associated with
+the range. You use DECLARE_SECTION_RANGE() to declare section ranges with an
+associated name on header files, this lets other code access it. You define
+section ranges in code with DEFINE_SECTION_RANGE() which associates the
+specific section range with a Linux section.
+
+Linux section tables can be of const or non-const type as such can use either
+DECLARE_LINUX_SECTION() or DECLARE_LINUX_SECTION_RO() under the hood. Helpers
+are provided to help associate Linux section tables to specific sections with
+an appropriate common helper declaration.
+
+The two main section types, section ranges, section tables, then are referred
+to with the following macros for declaring each on their respective header
+files so others can refer to them; and defining them in the respective code
+that defines its proper use:
+
+-------------------------------------------------------------------------------
+   Section type     |ELF name|    Declared on header   |    Defined in code
+-------------------------------------------------------------------------------
+SECTION_TYPE_RANGES |.ranges | DECLARE_SECTION_RANGE() | DEFINE_SECTION_RANGE()
+SECTION_TYPE_TABLES |.ranges |  DECLARE_LINKTABLE*()   | DEFINE_LINKTABLE*()
+-------------------------------------------------------------------------------
+
+The tables have a series of definitions (DEFINE_LINKTABLE_*()) given to help
+with setup for the different supported Linux sections used. The definitions for
+tables then are:
+
+-------------------------------------------------------------------------------
+Linux section    |    const-or-not  |  Definition
+-------------------------------------------------------------------------------
+.text            |    const         |  DEFINE_LINKTABLE()
+.data            |    non-const     |  DEFINE_LINKTABLE_DATA()
+.init            |    const         |  LINKTABLE_INIT()
+.init.data       |    non-const     |  LINKTABLE_INIT_DATA()
+-------------------------------------------------------------------------------
+
 x86 bzimage parser
 ================
 

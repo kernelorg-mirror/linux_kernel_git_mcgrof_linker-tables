@@ -16,12 +16,13 @@
  * Copyright (C) 2015-2016 Luis R. Rodriguez <mcgrof@kernel.org>
  *
  * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
+ * it under the terms of the copyleft-next >= 0.3.1 license as published
+ * online and available at the following URL:
  *
- * Due to this file being licensed under the GPL there is controversy over
- * whether this permits you to write a module that #includes this file
+ * https://github.com/copyleft-next/copyleft-next
+ *
+ * Due to this file being licensed under coplyleft-next there is controversy
+ * over whether this permits you to write a module that #includes this file
  * without placing your module under the GPL.  Please consult a lawyer for
  * advice before doing this.
  */

@@ -13,7 +13,6 @@
 /*
  * Linux linker tables
  *
- * Copyright (C) 2005-2009 Michael Brown <mcb30@ipxe.org>
  * Copyright (C) 2015-2016 Luis R. Rodriguez <mcgrof@kernel.org>
  *
  * This program is free software; you can redistribute it and/or modify

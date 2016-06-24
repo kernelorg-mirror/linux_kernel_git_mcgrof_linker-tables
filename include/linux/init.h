@@ -11,8 +11,8 @@
 typedef int (*initcall_t)(void);
 typedef void (*exitcall_t)(void);
 
-DECLARE_LINKTABLE_DATA(initcall_t, init_calls);
-DECLARE_LINKTABLE_DATA(exitcall_t, exit_calls);
+DECLARE_LINKTABLE(initcall_t, init_calls);
+DECLARE_LINKTABLE(exitcall_t, exit_calls);
 
 #define __define_initcall(fn, id)					\
 	static LINKTABLE_INIT_DATA(init_calls, id)			\

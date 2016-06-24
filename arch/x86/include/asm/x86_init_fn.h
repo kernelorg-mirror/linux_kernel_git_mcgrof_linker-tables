@@ -111,7 +111,7 @@ struct x86_init_fn {
 	void (*early_init)(void);
 };
 
-DECLARE_LINKTABLE_DATA(struct x86_init_fn, x86_init_fns);
+DECLARE_LINKTABLE(struct x86_init_fn, x86_init_fns);
 
 /* Init order levels, we can start at 0000 but reserve 0000-0999 for now */
 

@@ -33,14 +33,14 @@
 	 (addr >= (unsigned long) LINUX_SECTION_START(tbl) &&		\
           addr < (unsigned long) LINUX_SECTION_END(tbl))
 
-#define LINKTABLE_DATA_WEAK(name, level)				\
+#define LINKTABLE_WEAK(name, level)					\
 	      __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
 			     __aligned__(LINUX_SECTION_ALIGN_STRUCT),	\
 			     section(SECTION_TBL(SECTION_DATA, name, level))))
 
-#define LINKTABLE_WEAK(name, level)					\
+#define LINKTABLE_TEXT_WEAK(name, level)					\
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
@@ -70,16 +70,17 @@
 			     section(SECTION_TBL(SECTION_INIT_DATA, name, level))))
 
 #define LINKTABLE(name, level)						\
+	      __typeof__(name[0])					\
+	      __attribute__((used,					\
+			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
+			     section(SECTION_TBL(SECTION_DATA, name, level))))
+
+#define LINKTABLE_TEXT(name, level)					\
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
 			     section(SECTION_TBL(SECTION_TEXT, name, level))))
 
-#define LINKTABLE_DATA(name, level)					\
-	      __typeof__(name[0])					\
-	      __attribute__((used,					\
-			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
-			     section(SECTION_TBL(SECTION_DATA, name, level))))
 #define LINKTABLE_RO(name, level)					\
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
@@ -98,10 +99,10 @@
 			     section(SECTION_TBL(SECTION_INIT_DATA, name, level))))
 
 #define DECLARE_LINKTABLE(type, name)					\
-	DECLARE_LINUX_SECTION_RO(type, name)
-
-#define DECLARE_LINKTABLE_DATA(type, name)				\
 	DECLARE_LINUX_SECTION(type, name)
+
+#define DECLARE_LINKTABLE_RO(type, name)				\
+	DECLARE_LINUX_SECTION_RO(type, name)
 
 #define DEFINE_LINKTABLE(type, name)					\
 	DECLARE_LINKTABLE(type, name);					\
@@ -110,36 +111,36 @@
 	LINKTABLE(name, ~) VMLINUX_SYMBOL(name##__end)[0] = {};		\
 	LTO_REFERENCE_INITCALL(name##__end);
 
-#define DEFINE_LINKTABLE_DATA(type, name)				\
-	DECLARE_LINKTABLE_DATA(type, name);				\
-	LINKTABLE_DATA_WEAK(name, ) VMLINUX_SYMBOL(name)[0] = {};	\
+#define DEFINE_LINKTABLE_TEXT(type, name)				\
+	DECLARE_LINKTABLE_RO(type, name);				\
+	LINKTABLE_WEAK_TEXT(name, ) VMLINUX_SYMBOL(name)[0] = {};	\
 	LTO_REFERENCE_INITCALL(name);					\
-	LINKTABLE_DATA(name, ~) VMLINUX_SYMBOL(name##__end)[0] = {};\
+	LINKTABLE_TEXT(name, ~) VMLINUX_SYMBOL(name##__end)[0] = {};	\
 	LTO_REFERENCE_INITCALL(name##__end);
 
 #define DEFINE_LINKTABLE_RO(type, name)					\
-	DECLARE_LINKTABLE(type, name);					\
+	DECLARE_LINKTABLE_RO(type, name);				\
 	LINKTABLE_RO_WEAK(name, ) VMLINUX_SYMBOL(name)[0] = {};		\
 	LTO_REFERENCE_INITCALL(name);					\
 	LINKTABLE_RO(name, ~) VMLINUX_SYMBOL(name##__end)[0] = {};	\
 	LTO_REFERENCE_INITCALL(name##__end);
 
-#define DEFINE_LINKTABLE_INIT(type, name)					\
-	DECLARE_LINKTABLE(type, name);						\
-	LINKTABLE_INIT_WEAK(name, ) VMLINUX_SYMBOL(name)[0] = {};		\
-	LTO_REFERENCE_INITCALL(name);						\
+#define DEFINE_LINKTABLE_INIT(type, name)				\
+	DECLARE_LINKTABLE(type, name);					\
+	LINKTABLE_INIT_WEAK(name, ) VMLINUX_SYMBOL(name)[0] = {};	\
+	LTO_REFERENCE_INITCALL(name);					\
 	LINKTABLE_INIT(name, ~) VMLINUX_SYMBOL(name##__end)[0] = {};	\
 	LTO_REFERENCE_INITCALL(name##__end);
 
-#define DEFINE_LINKTABLE_INIT_DATA(type, name)					\
-	DECLARE_LINKTABLE_DATA(type, name);					\
-	LINKTABLE_INIT_DATA_WEAK(name, ) VMLINUX_SYMBOL(name)[0] = {};		\
-	LTO_REFERENCE_INITCALL(name);						\
-	LINKTABLE_INIT_DATA(name, ~) VMLINUX_SYMBOL(name##__end)[0] = {};	\
+#define DEFINE_LINKTABLE_INIT_DATA(type, name)				\
+	DECLARE_LINKTABLE(type, name);					\
+	LINKTABLE_INIT_DATA_WEAK(name, ) VMLINUX_SYMBOL(name)[0] = {};	\
+	LTO_REFERENCE_INITCALL(name);					\
+	LINKTABLE_INIT_DATA(name, ~) VMLINUX_SYMBOL(name##__end)[0] = {};\
 	LTO_REFERENCE_INITCALL(name##__end);
 
 #define LINKTABLE_FOR_EACH(pointer, tbl)				\
-	for (pointer = LINUX_SECTION_START(tbl);				\
+	for (pointer = LINUX_SECTION_START(tbl);			\
 	     pointer < LINUX_SECTION_END(tbl);				\
 	     pointer++)
 

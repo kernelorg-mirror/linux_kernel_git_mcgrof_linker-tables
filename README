@@ -69,17 +69,27 @@ SECTION_TYPE_RANGES |.ranges | DECLARE_SECTION_RANGE() | DEFINE_SECTION_RANGE()
 SECTION_TYPE_TABLES |.ranges |  DECLARE_LINKTABLE*()   | DEFINE_LINKTABLE*()
 -------------------------------------------------------------------------------
 
+There are only two declarations for linker tables, which would be used in
+header files:
+
+  o DECLARE_LINKTABLE()		for data
+  o DECLARE_LINKTABLE_RO()	for read-only data
+
 The tables have a series of definitions (DEFINE_LINKTABLE_*()) given to help
-with setup for the different supported Linux sections used. The definitions for
-tables then are:
+with setup for the different supported Linux sections used. The definitions
+would be used in the code defining the use of tables -- the actual
+implementation.
+
+The definitions currently supported for tables are:
 
 -------------------------------------------------------------------------------
 Linux section    |    const-or-not  |  Definition
 -------------------------------------------------------------------------------
-.text            |    const         |  DEFINE_LINKTABLE()
-.data            |    non-const     |  DEFINE_LINKTABLE_DATA()
-.init            |    const         |  LINKTABLE_INIT()
-.init.data       |    non-const     |  LINKTABLE_INIT_DATA()
+.data            |    non-const     |  DEFINE_LINKTABLE()
+.text            |    const         |  DEFINE_LINKTABLE_TEXT()
+.init            |    const         |  DEFINE_LINKTABLE_INIT()
+.init.data       |    non-const     |  DEFINE_LINKTABLE_INIT_DATA()
+.rodata          |    const         |  DEFINE_LINKTABLE_RO()
 -------------------------------------------------------------------------------
 
 x86 bzimage parser

@@ -132,7 +132,11 @@ setup_header->hardware_subarch_data     0x0240
 TODO
 ====
 
-This should be all done now!
+ o Finish checking LTO_REFERENCE_INITCALL() is indeed needed. I've aksed [0].
+   so now just waiting on that discussion to complete. If its not needed,
+   rip it out of the Linux kernel and then from here.
+
+[0] https://lkml.kernel.org/r/CAB=NE6W6Eh1tU=NXf20f-CPYeT22mtXGzrYqM9W-f14dGBrEsA@mail.gmail.com
 
 Table solution history
 ======================

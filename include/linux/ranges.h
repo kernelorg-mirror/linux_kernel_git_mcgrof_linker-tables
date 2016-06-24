@@ -22,13 +22,13 @@
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
-			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_RANGE(__section, name, ))))
 
 #define SECTION_RANGE_END(name, __section)				\
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
-			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_RANGE(__section, name, ~))))
 
 #define DEFINE_SECTION_RANGE(name, section)				\
@@ -39,11 +39,11 @@
 	LTO_REFERENCE_INITCALL(name##__end);
 
 #define __LINUX_RANGE(section, name)					\
-	__attribute__((__aligned__(LINUX_SECTION_ALIGN_FUNC),		\
+	__attribute__((__aligned__(LINUX_SECTION_ALIGNMENT(name)),	\
 		       __section__(SECTION_RANGE(section, name, SECTION_ORDER_ANY))))
 
 #define __LINUX_RANGE_ORDER(section, name, level)			\
-	__attribute__((__aligned__(LINUX_SECTION_ALIGN_FUNC),		\
+	__attribute__((__aligned__(LINUX_SECTION_ALIGNMENT(name)),	\
 		       __section__(SECTION_RANGE(section, name, level))))
 
 #endif /* __ASSEMBLY__ */

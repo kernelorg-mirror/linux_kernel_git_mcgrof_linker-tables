@@ -37,14 +37,14 @@
 	      __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
-			     __aligned__(LINUX_SECTION_ALIGN_STRUCT),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_TBL(SECTION_DATA, name, level))))
 
-#define LINKTABLE_TEXT_WEAK(name, level)					\
+#define LINKTABLE_TEXT_WEAK(name, level)				\
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
-			     __aligned__(LINUX_SECTION_ALIGN_STRUCT),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_TBL(SECTION_TEXT, name, level))))
 
 
@@ -52,39 +52,39 @@
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
-			     __aligned__(LINUX_SECTION_ALIGN_STRUCT),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_TBL(SECTION_RODATA, name, level))))
 
-#define LINKTABLE_INIT_WEAK(name, level)					\
+#define LINKTABLE_INIT_WEAK(name, level)				\
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
-			     __aligned__(LINUX_SECTION_ALIGN_STRUCT),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_TBL(SECTION_INIT, name, level))))
 
 #define LINKTABLE_INIT_DATA_WEAK(name, level)				\
 	      __typeof__(name[0])					\
 	      __attribute__((used,					\
 			     weak,					\
-			     __aligned__(LINUX_SECTION_ALIGN_STRUCT),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_TBL(SECTION_INIT_DATA, name, level))))
 
 #define LINKTABLE(name, level)						\
 	      __typeof__(name[0])					\
 	      __attribute__((used,					\
-			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_TBL(SECTION_DATA, name, level))))
 
 #define LINKTABLE_TEXT(name, level)					\
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
-			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_TBL(SECTION_TEXT, name, level))))
 
 #define LINKTABLE_RO(name, level)					\
 	const __typeof__(name[0])					\
 	      __attribute__((used,					\
-			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_TBL(SECTION_RODATA, name, level))))
 
 #define LINKTABLE_INIT(name, level)					\
@@ -95,7 +95,7 @@
 #define LINKTABLE_INIT_DATA(name, level)					\
 	      __typeof__(name[0])					\
 	      __attribute__((used,					\
-			     __aligned__(LINUX_SECTION_ALIGN_FUNC),	\
+			     __aligned__(LINUX_SECTION_ALIGNMENT(name)),\
 			     section(SECTION_TBL(SECTION_INIT_DATA, name, level))))
 
 #define DECLARE_LINKTABLE(type, name)					\

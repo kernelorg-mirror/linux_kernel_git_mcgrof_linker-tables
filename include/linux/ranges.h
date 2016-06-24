@@ -3,7 +3,7 @@
 
 #include <linux/sections.h>
 
-#define SECTION_TYPE_RANGES	ranges
+#define SECTION_TYPE_RANGES	rng
 
 #define SECTION_RANGE(section, name, level)				\
 	SECTION_TYPE(section, SECTION_TYPE_RANGES, name, level)

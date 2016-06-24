@@ -3,7 +3,7 @@
 
 #include <linux/sections.h>
 
-#define SECTION_TYPE_TABLES	tables
+#define SECTION_TYPE_TABLES	tbl
 
 #ifndef __ASSEMBLY__
 

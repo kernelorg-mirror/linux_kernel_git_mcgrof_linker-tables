@@ -38,7 +38,7 @@
 	SECTION_RANGE_END(name, section) VMLINUX_SYMBOL(name##__end)[0] = {};\
 	LTO_REFERENCE_INITCALL(name##__end);
 
-#define __LINUX_SECTION(section, name)					\
+#define __LINUX_RANGE(section, name)					\
 	__attribute__((__aligned__(LINUX_SECTION_ALIGN_FUNC),		\
 		       __section__(SECTION_RANGE(section, name, SECTION_ORDER_ANY))))
 

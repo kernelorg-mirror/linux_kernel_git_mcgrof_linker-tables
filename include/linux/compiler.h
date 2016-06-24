@@ -6,7 +6,7 @@
 #define __section(S)	__attribute__ ((__section__(#S)))
 
 #ifdef CONFIG_KPROBES
-#define __kprobes	__LINUX_SECTION(SECTION_TEXT, kprobes)
+#define __kprobes	__LINUX_RANGE(SECTION_TEXT, kprobes)
 #endif
 
 #endif /* __LINUX_COMPILER_H */

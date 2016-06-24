@@ -23,7 +23,7 @@
 
 #else
 
-#define LINUX_SECTION_ALIGNMENT(name)	__alignof__(__typeof__(name[0]))
+#define LINUX_SECTION_ALIGNMENT(name)	__alignof__(*name)
 #define LINUX_SECTION_SIZE(name)	((name##__end) - (name))
 #define LINUX_SECTION_EMPTY(name)	(LINUX_RANGE_SIZE(name) == 0)
 #define LINUX_SECTION_START(name)	name

@@ -42,6 +42,10 @@
 	__attribute__((__aligned__(LINUX_SECTION_ALIGN_FUNC),		\
 		       __section__(SECTION_RANGE(section, name, SECTION_ORDER_ANY))))
 
+#define __LINUX_RANGE_ORDER(section, name, level)			\
+	__attribute__((__aligned__(LINUX_SECTION_ALIGN_FUNC),		\
+		       __section__(SECTION_RANGE(section, name, level))))
+
 #endif /* __ASSEMBLY__ */
 
 #define SECTION_RANGE_ALL(section)					\

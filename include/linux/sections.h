@@ -16,7 +16,12 @@
 #define SECTION_REF_RODATA		.ref.rodata
 #define SECTION_SCHED			.sched.text
 
-#ifndef __ASSEMBLY__
+#ifdef __ASSEMBLY__
+
+#define SECTION_TYPE(section, type, name, level)                       	\
+	.pushsection section ## . ## type ## . ## name ## . ## level
+
+#else
 
 #define LINUX_SECTION_ALIGNMENT(name)	__alignof__(__typeof__(name[0]))
 

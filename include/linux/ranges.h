@@ -5,10 +5,10 @@
 
 #define SECTION_TYPE_RANGES	ranges
 
-#ifndef __ASSEMBLY__
-
 #define SECTION_RANGE(section, name, level)				\
 	SECTION_TYPE(section, SECTION_TYPE_RANGES, name, level)
+
+#ifndef __ASSEMBLY__
 
 /* Linker tables shalt not use this */
 #define SECTION_ADDR_IN_RANGE(name, addr)				\

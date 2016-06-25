@@ -53,6 +53,9 @@ OBJS =  \
 	beta.o \
 	alpha.o \
 	drivers/acme.o \
+	drivers/synth/main.o \
+	drivers/synth/common.o \
+	drivers/synth/or.S \
 	xen.o \
 	xen-driver.o \
 	main.o

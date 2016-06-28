@@ -58,6 +58,9 @@ name: ;									\
 	__attribute__((__aligned__(LINUX_SECTION_ALIGNMENT(name)),	\
 		       __section__(SECTION_RANGE(section, name, level))))
 
+#define push_section_rng(section, name, level)				\
+	push_section_type(section, SECTION_TYPE_RANGES, name, level)
+
 #endif /* __ASSEMBLY__ */
 #endif /* __ASSEMBLER__ */
 

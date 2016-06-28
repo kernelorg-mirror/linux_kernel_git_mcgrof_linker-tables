@@ -8,6 +8,18 @@
 #define SECTION_RANGE(section, name, level)				\
 	SECTION_TYPE(section, SECTION_TYPE_RANGES, name, level)
 
+#ifdef __ASSEMBLER__
+#define DECLARE_SECTION_RANGE(section, name)				\
+  SECTION_RANGE(section, name,) ;					\
+  .globl name ;								\
+name: ;									\
+  .popsection								\
+									\
+  SECTION_RANGE(section, name, ~) ;					\
+  .popsection
+
+#else
+
 #ifndef __ASSEMBLY__
 
 /* Linker tables shalt not use this */
@@ -47,8 +59,10 @@
 		       __section__(SECTION_RANGE(section, name, level))))
 
 #endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 #define SECTION_RANGE_ALL(section)					\
 	SECTION_TYPE_ALL(section,SECTION_TYPE_RANGES)
+
 
 #endif /* _LINUX_RANGES_H */

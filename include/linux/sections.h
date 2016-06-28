@@ -16,10 +16,10 @@
 #define SECTION_REF_RODATA		.ref.rodata
 #define SECTION_SCHED			.sched.text
 
-#ifdef __ASSEMBLY__
+#ifdef __ASSEMBLER__
 
-#define SECTION_TYPE(section, type, name, level)                       	\
-	.pushsection section ## . ## type ## . ## name ## . ## level
+#define SECTION_TYPE(section, type, name, level)			\
+	.pushsection section.type.name.level
 
 #else
 

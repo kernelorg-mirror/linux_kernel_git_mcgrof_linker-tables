@@ -160,6 +160,9 @@ do {									\
 		err; \
 })
 
+#define push_section_tbl(section, name, level, flags)			\
+	push_section(section, SECTION_TYPE_TABLES, name, level, flags)
+
 #endif /* __ASSEMBLY__ */
 
 #define SECTION_TBL_ALL(section)					\

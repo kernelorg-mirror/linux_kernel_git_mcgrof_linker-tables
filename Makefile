@@ -42,6 +42,7 @@ OBJS =  \
 	arch/x86/kernel/head64.c \
 	kasan.o\
 	memory.o \
+	arch/x86/kernel/alternative.o \
 	arch/x86/kernel/init.o \
 	kernel/locking/mutex.o \
 	kernel/locking/spinlock.o \

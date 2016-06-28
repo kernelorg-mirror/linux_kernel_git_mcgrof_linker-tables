@@ -2,6 +2,7 @@ CFLAGS += -O2 -g
 CFLAGS += -std=gnu99 -Wall -Werror
 CFLAGS += -pthread
 CFLAGS += -DCONFIG_KPROBES
+#CFLAGS += -DCONFIG_HAVE_ARCH_PS_CONST
 INCLUDES = -I include/ -I arch/x86/include/
 CFLAGS += $(INCLUDES)
 

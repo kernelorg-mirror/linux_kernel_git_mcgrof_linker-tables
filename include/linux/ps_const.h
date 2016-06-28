@@ -21,6 +21,10 @@ struct ps_set_const {
 
 DECLARE_LINKTABLE(struct ps_set_const, ps_set_const_table);
 
+#ifdef CONFIG_HAVE_ARCH_PS_CONST
+#include <asm/ps_const.h>
+#endif
+
 /*
  * ps_ stands for "partially static", so we "partialloy static shift right"
  * You can optimize this for your architecture.

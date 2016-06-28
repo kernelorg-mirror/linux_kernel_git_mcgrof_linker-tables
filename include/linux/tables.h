@@ -5,10 +5,10 @@
 
 #define SECTION_TYPE_TABLES	tbl
 
-#ifndef __ASSEMBLY__
-
 #define SECTION_TBL(section, name, level)				\
 	SECTION_TYPE(section, SECTION_TYPE_TABLES, name, level)
+
+#ifndef __ASSEMBLY__
 
 /*
  * Linux linker tables

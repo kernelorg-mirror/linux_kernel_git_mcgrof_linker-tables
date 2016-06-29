@@ -1,6 +1,8 @@
 #ifndef _LINUX_SECTIONS_H
 #define _LINUX_SECTIONS_H
 
+#include <asm/sections.h>
+
 #define SECTION_RODATA			.rodata
 #define SECTION_TEXT			.text
 #define SECTION_DATA			.data

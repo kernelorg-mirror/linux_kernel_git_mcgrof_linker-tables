@@ -8,13 +8,14 @@
 #ifdef __ASSEMBLER__
 
 #ifndef SECTION_TYPE
-#define SECTION_TYPE push_section_type
+#define SECTION_TYPE(section, type, name, level)		\
+	push_section_type(section, type, name, level, )
 #endif
 
 /* Used on foo.S for instance */
 #ifndef push_section_type
-#define push_section_type(section, type, name, level)			\
-	.pushsection section.type.name.#level
+#define push_section_type(section, type, name, level, flags)			\
+	.pushsection section.type.name.#level, #flags
 #endif
 
 #else /* __ASSEMBLER__ */

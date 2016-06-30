@@ -9,17 +9,17 @@
 	SECTION_TYPE(section, SECTION_TYPE_RANGES, name, level)
 
 #ifdef __ASSEMBLER__
+#define push_section_rng(section, name, level, flags)			\
+	push_section_type(section, SECTION_TYPE_RANGES, name, level, flags)
+
 #define DECLARE_SECTION_RANGE(section, name)				\
-  SECTION_RANGE(section, name,) ;					\
+  push_section_rng(section, name,,) ;					\
   .globl name ;								\
 name: ;									\
   .popsection								\
 									\
-  SECTION_RANGE(section, name, ~) ;					\
+  push_section_rng(section, name, ~,) ;					\
   .popsection
-
-#define push_section_rng(section, name, level)				\
-	push_section_type(section, SECTION_TYPE_RANGES, name, level)
 
 #else
 

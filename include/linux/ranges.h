@@ -18,6 +18,9 @@ name: ;									\
   SECTION_RANGE(section, name, ~) ;					\
   .popsection
 
+#define push_section_rng(section, name, level)				\
+	push_section_type(section, SECTION_TYPE_RANGES, name, level)
+
 #else
 
 #ifndef __ASSEMBLY__

@@ -18,12 +18,7 @@
 #define SECTION_REF_RODATA		.ref.rodata
 #define SECTION_SCHED			.sched.text
 
-#ifdef __ASSEMBLER__
-
-#define SECTION_TYPE(section, type, name, level)			\
-	.pushsection section.type.name.level
-
-#else
+#ifndef __ASSEMBLER__
 
 #define LINUX_SECTION_ALIGNMENT(name)	__alignof__(*name)
 #define LINUX_SECTION_SIZE(name)	((name##__end) - (name))
@@ -48,7 +43,7 @@
 
 #define SECTION_ORDER_ANY	any
 
-#endif /* __ASSEMBLY__ */
+#endif /* __ASSEMBLER__ */
 
 /*
  * This section is for use on linker scripts and helpers
